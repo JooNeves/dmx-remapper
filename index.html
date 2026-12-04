@@ -13,25 +13,23 @@
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
 html,body{min-height:100%}
-body{min-height:100vh;font-family:Inter,system-ui,sans-serif;color:#f4ecff;background:#0b0614;display:flex;flex-direction:column;overflow-x:hidden}
-.stage{position:fixed;inset:0;z-index:0;overflow:hidden;background:radial-gradient(ellipse at 50% 120%,#3a1259 0%,#170a2a 45%,#0b0614 75%)}
-.glow{position:absolute;border-radius:50%;filter:blur(100px);opacity:.45}
-.g1{width:600px;height:300px;background:#7b3bff;left:-80px;top:60px}
-.g2{width:500px;height:260px;background:#ff4fa3;right:-60px;bottom:40px}
+body{min-height:100vh;font-family:Inter,system-ui,sans-serif;color:#f2f2f2;background:#111;display:flex;flex-direction:column;overflow-x:hidden}
+.stage{position:fixed;inset:0;z-index:0;overflow:hidden;background:radial-gradient(circle at 50% 40%,#2a2a2e,#0d0d0f 70%)}
+.grain{position:absolute;inset:0;opacity:.16;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.8'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)'/%3E%3C/svg%3E")}
 main{position:relative;z-index:1;flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:60px 24px}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 h1{font-family:Syne,sans-serif;font-weight:800;font-size:clamp(44px,8vw,72px);letter-spacing:-.01em}
 .grid{display:flex;flex-wrap:wrap;justify-content:center;gap:48px 56px;max-width:900px}
 .app{width:170px;text-decoration:none;color:inherit;display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center}
-.app img{width:132px;height:132px;border-radius:26px;box-shadow:0 0 0 1px rgba(255,255,255,.12),0 24px 60px rgba(190,90,255,.3);transition:transform .25s,box-shadow .25s}
-.app:hover img,.app:focus-visible img{transform:translateY(-6px) scale(1.04);box-shadow:0 0 0 1px rgba(255,255,255,.25),0 30px 80px rgba(190,90,255,.5)}
+.app img{width:132px;height:132px;border-radius:26px;box-shadow:0 0 0 1px rgba(255,255,255,.12),0 24px 60px rgba(0,0,0,.5);transition:transform .25s,box-shadow .25s}
+.app:hover img,.app:focus-visible img{transform:translateY(-6px) scale(1.04);box-shadow:0 0 0 1px rgba(255,255,255,.25),0 30px 80px rgba(0,0,0,.6)}
 .app b{font-family:Syne,sans-serif;font-weight:700;font-size:17px}
 footer{position:relative;z-index:1;display:flex;flex-wrap:wrap;justify-content:center;gap:8px 22px;font-size:12px;padding:22px}
-footer a{color:#7d6a99;text-decoration:none}footer a:hover{color:#f4ecff}
+footer a{color:#7a7a80;text-decoration:none}footer a:hover{color:#f2f2f2}
 </style>
 </head>
 <body>
-<div class="stage" aria-hidden="true"><div class="glow g1"></div><div class="glow g2"></div></div>
+<div class="stage" aria-hidden="true"><div class="grain"></div></div>
 <main>
   <h1 class="sr">JNeves</h1>
   <nav class="grid" aria-label="Apps">
