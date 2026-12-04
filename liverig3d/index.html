@@ -82,6 +82,15 @@ section { padding: 70px 0; }
 .sec-title { color: var(--orange); font-weight: 700; font-size: 13px; letter-spacing: .08em; text-transform: uppercase; padding-bottom: 6px; border-bottom: 1px solid var(--panel2); margin-bottom: 26px; }
 .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 14px; }
 .dock { background: var(--panel); border: 1px solid var(--border); }
+.dock summary { list-style: none; cursor: pointer; }
+.dock summary::-webkit-details-marker { display: none; }
+.dock h3 { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+.dock .more { font-size: 12px; font-weight: 500; color: var(--muted); white-space: nowrap; }
+.dock .more::after { content: " ▸"; color: var(--orange); }
+.dock summary:hover .more, .dock[open] .more { color: var(--ink); }
+.dock[open] .more::after { content: " ▾"; }
+.dock[open] { grid-column: 1 / -1; border-color: #3c4045; }
+.dock img { display: block; width: calc(100% - 24px); height: auto; margin: 0 12px 14px; border: 1px solid var(--border); }
 .dock h3 { background: var(--window); font-size: 14px; font-weight: 600; padding: 6px 10px 6px 9px; border-left: 3px solid var(--orange); border-bottom: 1px solid var(--border); }
 .dock p { color: var(--muted); font-size: 14px; padding: 12px 12px 14px; }
 
@@ -129,14 +138,14 @@ section { padding: 70px 0; }
   <div class="wrap">
     <div class="sec-title">O que faz</div>
     <div class="grid">
-      <div class="dock"><h3>CAD em 3D</h3><p>Truss reto e curvo, pre-rigs, vigas, bridles, motores e cargas, desenhados numa vista 3D com encaixes, cotas, layers e scenes.</p></div>
-      <div class="dock" id="rigging"><h3>Rigging</h3><p>Cálculo das cargas em cada motor e em cada truss: momento, esforço transverso, flecha e utilização, com o pior caso de cada ponto.</p></div>
-      <div class="dock"><h3>Importar</h3><p>DWG, DXF, MVR, GDTF, PDF, imagens e modelos 3D (STL, OBJ, glTF/GLB, STEP, IGES, 3DM).</p></div>
-      <div class="dock" id="simulacao"><h3>Simulação</h3><p>Aparelhos com o GDTF do fabricante: cor, gobos, prisma, zoom e feixes no fumo, com looks e câmaras guardadas.</p></div>
-      <div class="dock" id="live"><h3>Live</h3><p>Recebe Art-Net e sACN da mesa e mostra o espetáculo em tempo real na vista 3D.</p></div>
-      <div class="dock" id="layouts"><h3>Layouts e relatórios</h3><p>Folhas com vistas, carimbo, legendas e tabelas de motores e material, exportadas em PDF, CSV e DWG/DXF.</p></div>
-      <div class="dock" id="equipamento"><h3>Equipamento e Power</h3><p>Lista de material, stock por armazém, distribuição de energia por distros e polvos, e motores com os seus comandos.</p></div>
-      <div class="dock"><h3>Biblioteca</h3><p>Truss por marca com os comprimentos à venda, motores, panos e telas, line arrays, painéis LED e andaimes Layher e ADAPT.</p></div>
+      <details class="dock"None><summary><h3>CAD em 3D<span class="more">Ver na app</span></h3><p>Truss reto e curvo, pre-rigs, vigas, bridles, motores e cargas, desenhados numa vista 3D com encaixes, cotas, layers e scenes.</p></summary><img src="imagens/cad.jpg" alt="CAD em 3D no LiveRig3D" loading="lazy"></details>
+      <details class="dock" id="rigging"><summary><h3>Rigging<span class="more">Ver na app</span></h3><p>Cálculo das cargas em cada motor e em cada truss: momento, esforço transverso, flecha e utilização, com o pior caso de cada ponto.</p></summary><img src="imagens/rigging.jpg" alt="Rigging no LiveRig3D" loading="lazy"></details>
+      <details class="dock"None><summary><h3>Importar<span class="more">Ver na app</span></h3><p>DWG, DXF, MVR, GDTF, PDF, imagens e modelos 3D (STL, OBJ, glTF/GLB, STEP, IGES, 3DM).</p></summary><img src="imagens/importar.jpg" alt="Importar no LiveRig3D" loading="lazy"></details>
+      <details class="dock" id="simulacao"><summary><h3>Simulação<span class="more">Ver na app</span></h3><p>Aparelhos com o GDTF do fabricante: cor, gobos, prisma, zoom e feixes no fumo, com looks e câmaras guardadas.</p></summary><img src="imagens/simulacao.jpg" alt="Simulação no LiveRig3D" loading="lazy"></details>
+      <details class="dock" id="live"><summary><h3>Live<span class="more">Ver na app</span></h3><p>Recebe Art-Net e sACN da mesa e mostra o espetáculo em tempo real na vista 3D.</p></summary><img src="imagens/live.jpg" alt="Live no LiveRig3D" loading="lazy"></details>
+      <details class="dock" id="layouts"><summary><h3>Layouts e relatórios<span class="more">Ver na app</span></h3><p>Folhas com vistas, carimbo, legendas e tabelas de motores e material, exportadas em PDF, CSV e DWG/DXF.</p></summary><img src="imagens/layouts.jpg" alt="Layouts e relatórios no LiveRig3D" loading="lazy"></details>
+      <details class="dock" id="equipamento"><summary><h3>Equipamento e Power<span class="more">Ver na app</span></h3><p>Lista de material, stock por armazém, distribuição de energia por distros e polvos, e motores com os seus comandos.</p></summary><img src="imagens/equipamento.jpg" alt="Equipamento e Power no LiveRig3D" loading="lazy"></details>
+      <details class="dock"None><summary><h3>Biblioteca<span class="more">Ver na app</span></h3><p>Truss por marca com os comprimentos à venda, motores, panos e telas, line arrays, painéis LED e andaimes Layher e ADAPT.</p></summary><img src="imagens/biblioteca.jpg" alt="Biblioteca no LiveRig3D" loading="lazy"></details>
     </div>
   </div>
 </section>
