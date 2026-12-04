@@ -217,3 +217,10 @@ pb2:`ライセンスを購入`,
 fnh:`信号を、必要な場所へ正確に。`, fnp:`無料版をダウンロードして、今日あなたのセットアップで試そう。`, fnb:`Windows版をダウンロード`,
 fl1:`機能`, fl2:`ドキュメント`, fl3:`価格`
 };
+
+/* LiveRig3D tab (placeholder) */
+Object.assign(window.I18N.en, { lr_sub:`Coming soon.`, lr_txt:`More information about LiveRig3D soon.` });
+Object.assign(window.I18N.fr, { lr_sub:`Bientôt disponible.`, lr_txt:`Plus d'informations sur LiveRig3D bientôt.` });
+Object.assign(window.I18N.de, { lr_sub:`Demnächst verfügbar.`, lr_txt:`Weitere Informationen zu LiveRig3D folgen in Kürze.` });
+Object.assign(window.I18N.zh, { lr_sub:`即将推出。`, lr_txt:`LiveRig3D 的更多信息即将发布。` });
+Object.assign(window.I18N.ja, { lr_sub:`近日公開。`, lr_txt:`LiveRig3D の詳細は近日公開予定です。` });
