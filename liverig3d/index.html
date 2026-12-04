@@ -3,139 +3,155 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>LiveRig3D</title>
-<meta name="description" content="LiveRig3D — em breve.">
-<meta property="og:title" content="LiveRig3D">
-<meta property="og:description" content="LiveRig3D — em breve.">
-<link rel="icon" type="image/png" sizes="32x32" href="../favicon-32x32.png">
-<link rel="icon" type="image/png" sizes="16x16" href="../favicon-16x16.png">
-<link rel="icon" href="../favicon.ico">
-<link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png">
-<link rel="manifest" href="../site.webmanifest">
-<meta name="theme-color" content="#0d1b2a">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../style.css">
+<title>LiveRig3D — Cálculo de cargas de rigging em 3D</title>
+<meta name="description" content="LiveRig3D: app de secretária para cálculo de cargas de rigging, CAD, simulação de luz e layouts. macOS e Windows.">
+<link rel="icon" type="image/svg+xml" href="logo.svg">
+<style>
+/* Tema tirado da app LiveRig3D (apps/desktop/src/Style.cpp, tema escuro) */
+:root {
+  --window: #2b2d30;
+  --panel: #232528;
+  --panel2: #313438;
+  --border: #17181a;
+  --ink: #dde1e5;
+  --muted: #939ba3;
+  --accent: #4d9bf0;
+  --orange: #f08c1e;
+  --view: #151618;
+  --modebg: #151618;
+  --grid-minor: #222427;
+  --grid-major: #313439;
+  --dialog: #262b33;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+/* A app usa a letra do sistema (Qt): Segoe UI no Windows, SF no Mac; mono Menlo/Consolas */
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  background: var(--view); color: var(--ink); font-size: 15px; line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+.mono { font-family: Menlo, Consolas, "SF Mono", monospace; }
+a { color: var(--accent); }
+
+/* Barra dos modos, como na app */
+.modebar { position: sticky; top: 0; z-index: 20; background: var(--modebg); border-bottom: 1px solid var(--border); }
+.modebar-in { max-width: 1180px; margin: 0 auto; padding: 8px 24px; display: flex; align-items: center; gap: 14px; }
+.appname { display: flex; align-items: center; gap: 9px; font-weight: 700; color: var(--ink); text-decoration: none; padding-right: 6px; }
+.appname img { width: 26px; height: 26px; border-radius: 6px; }
+.appname b { color: var(--orange); font-weight: 700; }
+.modes { display: flex; flex-wrap: wrap; }
+.modes a { color: #d8dbdf; background: #232427; border: 1px solid #3c4045; margin-right: -1px; padding: 4px 16px; font-weight: 600; font-size: 13px; text-decoration: none; }
+.modes a:hover { background: #34373b; }
+.modes a.on { background: var(--orange); border-color: var(--orange); color: #141414; }
+.spacer { flex: 1; }
+.home { color: var(--muted); font-size: 13px; text-decoration: none; }
+.home:hover { color: var(--ink); }
+@media (max-width: 860px) { .modes { display: none; } }
+
+/* Vista 3D: grelha como a da app */
+.hero {
+  position: relative; overflow: hidden; border-bottom: 1px solid var(--border);
+  background-color: var(--view);
+  background-image:
+    linear-gradient(var(--grid-major) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-major) 1px, transparent 1px),
+    linear-gradient(var(--grid-minor) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-minor) 1px, transparent 1px);
+  background-size: 100px 100px, 100px 100px, 20px 20px, 20px 20px;
+}
+.hero::after { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 30%, transparent 30%, var(--view) 85%); pointer-events: none; }
+.hero-in { position: relative; z-index: 1; max-width: 1180px; margin: 0 auto; padding: 90px 24px 80px; display: grid; grid-template-columns: 1.1fr .9fr; gap: 40px; align-items: center; }
+@media (max-width: 860px) { .hero-in { grid-template-columns: 1fr; padding-top: 50px; } }
+.tag { display: inline-block; font-size: 12px; color: var(--orange); border: 1px solid var(--orange); padding: 2px 10px; margin-bottom: 18px; letter-spacing: .04em; }
+h1 { font-size: clamp(40px, 6vw, 64px); line-height: 1.02; letter-spacing: -.02em; font-weight: 700; }
+h1 b { color: var(--orange); }
+.sub { color: var(--muted); font-size: 18px; margin: 18px 0 30px; max-width: 520px; }
+.btns { display: flex; gap: 10px; flex-wrap: wrap; }
+.btn { display: inline-block; padding: 9px 20px; border-radius: 2px; font-weight: 600; text-decoration: none; font-size: 14px; border: 1px solid var(--border); }
+.btn.primary { background: var(--orange); color: #141414; border-color: var(--orange); }
+.btn.primary:hover { filter: brightness(1.08); }
+.btn.ghost { background: var(--panel2); color: var(--ink); }
+.btn.ghost:hover { border-color: var(--accent); }
+.platforms { color: var(--muted); font-size: 13px; margin-top: 16px; }
+.hero-logo { justify-self: center; width: min(360px, 80%); filter: drop-shadow(0 30px 60px rgba(240,140,30,.18)); }
+
+/* Painéis como os docks da app: título com barra laranja à esquerda */
+.wrap { max-width: 1180px; margin: 0 auto; padding: 0 24px; }
+section { padding: 70px 0; }
+.sec-title { color: var(--orange); font-weight: 700; font-size: 13px; letter-spacing: .08em; text-transform: uppercase; padding-bottom: 6px; border-bottom: 1px solid var(--panel2); margin-bottom: 26px; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 14px; }
+.dock { background: var(--panel); border: 1px solid var(--border); }
+.dock h3 { background: var(--window); font-size: 14px; font-weight: 600; padding: 6px 10px 6px 9px; border-left: 3px solid var(--orange); border-bottom: 1px solid var(--border); }
+.dock p { color: var(--muted); font-size: 14px; padding: 12px 12px 14px; }
+
+.status { background: var(--modebg); border-top: 1px solid var(--border); color: #c4c8cc; font-size: 12.5px; }
+.status-in { max-width: 1180px; margin: 0 auto; padding: 6px 24px; display: flex; flex-wrap: wrap; gap: 0; }
+.status-in span, .status-in a { padding: 0 12px; border-left: 1px solid #2c2f33; color: #c4c8cc; text-decoration: none; }
+.status-in span:first-child { padding-left: 0; border-left: none; }
+.status-in a:hover { color: var(--orange); }
+</style>
 </head>
 <body>
-<div class="grid-overlay"></div>
 
-<nav>
-  <div class="nav-inner">
-    <div class="logo">
-      <img class="logo-img" src="../Logos/B_icon_256.png" alt="DMX Remapper">
-      DMX Remapper
-    </div>
-    <div class="nav-links">
-      <div class="lang-dd">
-        <button class="lang-btn" id="langBtn" type="button">
-          <svg class="globe" viewBox="0 0 24 24" fill="none" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3z"/></svg>
-          <span id="langCur">PT</span> ▾
-        </button>
-        <div class="lang-menu" id="langMenu">
-          <button data-lang="pt"><span class="cc">PT</span>Português</button>
-          <button data-lang="en"><span class="cc">EN</span>English</button>
-          <button data-lang="fr"><span class="cc">FR</span>Français</button>
-          <button data-lang="de"><span class="cc">DE</span>Deutsch</button>
-          <button data-lang="zh"><span class="cc">ZH</span>中文</button>
-          <button data-lang="ja"><span class="cc">JA</span>日本語</button>
-        </div>
-      </div>
-    </div>
-  </div>
-  <div class="tabs-bar">
-    <div class="tabs-inner">
-      <a class="tab-btn" href="../">DMX Remapper</a>
-      <a class="tab-btn active" aria-current="page" href="../liverig3d/">LiveRig3D</a>
-    </div>
-  </div>
-</nav>
-
-<header class="lr-hero">
-  <div class="wrap">
-    <h1>LiveRig<em>3D</em></h1>
-    <p class="subtitle" data-i="lr_sub">Em breve.</p>
-    <p class="soon" data-i="lr_txt">Mais informações sobre o LiveRig3D brevemente.</p>
+<header class="modebar">
+  <div class="modebar-in">
+    <a class="appname" href="./"><img src="logo.svg" alt=""><span>Live<b>Rig</b>3D</span></a>
+    <nav class="modes">
+      <a href="#cad" class="on">CAD</a>
+      <a href="#rigging">Rigging</a>
+      <a href="#simulacao">Simulação</a>
+      <a href="#live">Live</a>
+      <a href="#layouts">Layouts</a>
+      <a href="#equipamento">Equipamento</a>
+    </nav>
+    <div class="spacer"></div>
+    <a class="home" href="../">← Início</a>
   </div>
 </header>
 
-<footer>
-  <div class="wrap foot-inner">
-    <div class="logo">
-      <img class="logo-img" src="../Logos/B_icon_256.png" alt="">
-      DMX Remapper
+<div class="hero">
+  <div class="hero-in">
+    <div>
+      <span class="tag">macOS · Windows</span>
+      <h1>Live<b>Rig</b>3D</h1>
+      <p class="sub">App de secretária para cálculo de cargas de rigging, com CAD em 3D, simulação de luz, Live por Art-Net e sACN, e relatórios em PDF.</p>
+      <div class="btns">
+        <a class="btn primary" href="mailto:admin@dmxremapper.com?subject=LiveRig3D">Pedir informações</a>
+        <a class="btn ghost" href="#cad">Ver o que faz</a>
+      </div>
+      <p class="platforms">Antes chamava-se Rig Calc Desktop.</p>
     </div>
-    <div class="foot-links">
-      <a href="../privacy.html">Privacy Policy</a>
-      <a href="../terms.html">Terms of Service</a>
+    <img class="hero-logo" src="logo.svg" alt="LiveRig3D">
+  </div>
+</div>
+
+<section id="cad">
+  <div class="wrap">
+    <div class="sec-title">O que faz</div>
+    <div class="grid">
+      <div class="dock"><h3>CAD em 3D</h3><p>Truss reto e curvo, pre-rigs, vigas, bridles, motores e cargas, desenhados numa vista 3D com encaixes, cotas, layers e scenes.</p></div>
+      <div class="dock" id="rigging"><h3>Rigging</h3><p>Cálculo das cargas em cada motor e em cada truss: momento, esforço transverso, flecha e utilização, com o pior caso de cada ponto.</p></div>
+      <div class="dock"><h3>Importar</h3><p>DWG, DXF, MVR, GDTF, PDF, imagens e modelos 3D (STL, OBJ, glTF/GLB, STEP, IGES, 3DM).</p></div>
+      <div class="dock" id="simulacao"><h3>Simulação</h3><p>Aparelhos com o GDTF do fabricante: cor, gobos, prisma, zoom e feixes no fumo, com looks e câmaras guardadas.</p></div>
+      <div class="dock" id="live"><h3>Live</h3><p>Recebe Art-Net e sACN da mesa e mostra o espetáculo em tempo real na vista 3D.</p></div>
+      <div class="dock" id="layouts"><h3>Layouts e relatórios</h3><p>Folhas com vistas, carimbo, legendas e tabelas de motores e material, exportadas em PDF, CSV e DWG/DXF.</p></div>
+      <div class="dock" id="equipamento"><h3>Equipamento e Power</h3><p>Lista de material, stock por armazém, distribuição de energia por distros e polvos, e motores com os seus comandos.</p></div>
+      <div class="dock"><h3>Biblioteca</h3><p>Truss por marca com os comprimentos à venda, motores, panos e telas, line arrays, painéis LED e andaimes Layher e ADAPT.</p></div>
     </div>
-    <div class="foot-social">
-      <a href="https://www.instagram.com/dmxremapper" target="_blank" rel="noopener">
-        <svg viewBox="0 0 24 24" aria-hidden="true">
-          <defs>
-            <radialGradient id="igGrad" cx="30%" cy="107%" r="150%">
-              <stop offset="0%" stop-color="#FED576"/>
-              <stop offset="26%" stop-color="#F47133"/>
-              <stop offset="50%" stop-color="#BC3081"/>
-              <stop offset="76%" stop-color="#4C63D2"/>
-              <stop offset="100%" stop-color="#4C63D2"/>
-            </radialGradient>
-          </defs>
-          <rect x="2" y="2" width="20" height="20" rx="6" fill="url(#igGrad)"/>
-          <circle cx="12" cy="12" r="5" fill="none" stroke="#fff" stroke-width="1.6"/>
-          <circle cx="17.3" cy="6.7" r="1.1" fill="#fff"/>
-        </svg>
-        @dmxremapper
-      </a>
-      <a href="mailto:admin@dmxremapper.com">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-          <rect x="3" y="5" width="18" height="14" rx="2"/>
-          <path d="M3 7l9 6 9-6"/>
-        </svg>
-        admin@dmxremapper.com
-      </a>
-    </div>
-    <div class="foot-copy">@JNeves · 2026 · Art-Net™ Designed by and Copyright Artistic Licence Holdings Ltd</div>
+  </div>
+</section>
+
+<footer class="status">
+  <div class="status-in">
+    <span>LiveRig3D</span>
+    <span>@JNeves · 2026</span>
+    <a href="../privacy.html">Privacy Policy</a>
+    <a href="../terms.html">Terms of Service</a>
+    <a href="mailto:admin@dmxremapper.com">admin@dmxremapper.com</a>
+    <a href="../">Início</a>
   </div>
 </footer>
-
-<script src="../translations.js"></script>
-<script>
-const io = new IntersectionObserver((entries) => {
-  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
-}, { threshold: 0.12 });
-document.querySelectorAll('.reveal').forEach((el, i) => {
-  el.style.transitionDelay = (i % 3) * 0.08 + 's';
-  io.observe(el);
-});
-
-/* --- i18n --- */
-const langMenu = document.getElementById('langMenu');
-const langBtn = document.getElementById('langBtn');
-langBtn.addEventListener('click', (e) => { e.stopPropagation(); langMenu.classList.toggle('open'); });
-document.addEventListener('click', () => langMenu.classList.remove('open'));
-
-let _orig = null;
-function setLang(l) {
-  if (!_orig) {
-    _orig = {};
-    document.querySelectorAll('[data-i]').forEach(e => { _orig[e.dataset.i] = e.innerHTML; });
-  }
-  const dict = (l === 'pt') ? _orig : (window.I18N || {})[l];
-  if (!dict) return;
-  document.querySelectorAll('[data-i]').forEach(e => {
-    const t = (dict[e.dataset.i] !== undefined) ? dict[e.dataset.i] : _orig[e.dataset.i];
-    if (t !== undefined) e.innerHTML = t;
-  });
-  document.documentElement.lang = l;
-  try { localStorage.setItem('siteLang', l); } catch (_) {}
-  document.getElementById('langCur').textContent = l.toUpperCase();
-  langMenu.classList.remove('open');
-}
-document.querySelectorAll('#langMenu button').forEach(b => b.addEventListener('click', () => setLang(b.dataset.lang)));
-try { const s = localStorage.getItem('siteLang') || 'en'; if (s !== 'pt') setLang(s); } catch (_) { setLang('en'); }
-</script>
 <script data-goatcounter="https://dmxremapper.goatcounter.com/count"
         async src="//gc.zgo.at/count.js"></script>
 </body>
