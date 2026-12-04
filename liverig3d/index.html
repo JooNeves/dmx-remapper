@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LiveRig3D</title>
+<meta name="description" content="LiveRig3D — em breve.">
+<meta property="og:title" content="LiveRig3D">
+<meta property="og:description" content="LiveRig3D — em breve.">
+<link rel="icon" type="image/png" sizes="32x32" href="../favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="../favicon-16x16.png">
+<link rel="icon" href="../favicon.ico">
+<link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png">
+<link rel="manifest" href="../site.webmanifest">
+<meta name="theme-color" content="#0d1b2a">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<div class="grid-overlay"></div>
+
+<nav>
+  <div class="nav-inner">
+    <div class="logo">
+      <img class="logo-img" src="../Logos/B_icon_256.png" alt="DMX Remapper">
+      DMX Remapper
+    </div>
+    <div class="nav-links">
+      <div class="lang-dd">
+        <button class="lang-btn" id="langBtn" type="button">
+          <svg class="globe" viewBox="0 0 24 24" fill="none" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3z"/></svg>
+          <span id="langCur">PT</span> ▾
+        </button>
+        <div class="lang-menu" id="langMenu">
+          <button data-lang="pt"><span class="cc">PT</span>Português</button>
+          <button data-lang="en"><span class="cc">EN</span>English</button>
+          <button data-lang="fr"><span class="cc">FR</span>Français</button>
+          <button data-lang="de"><span class="cc">DE</span>Deutsch</button>
+          <button data-lang="zh"><span class="cc">ZH</span>中文</button>
+          <button data-lang="ja"><span class="cc">JA</span>日本語</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="tabs-bar">
+    <div class="tabs-inner">
+      <a class="tab-btn" href="../">DMX Remapper</a>
+      <a class="tab-btn active" aria-current="page" href="../liverig3d/">LiveRig3D</a>
+    </div>
+  </div>
+</nav>
+
+<header class="lr-hero">
+  <div class="wrap">
+    <h1>LiveRig<em>3D</em></h1>
+    <p class="subtitle" data-i="lr_sub">Em breve.</p>
+    <p class="soon" data-i="lr_txt">Mais informações sobre o LiveRig3D brevemente.</p>
+  </div>
+</header>
+
+<footer>
+  <div class="wrap foot-inner">
+    <div class="logo">
+      <img class="logo-img" src="../Logos/B_icon_256.png" alt="">
+      DMX Remapper
+    </div>
+    <div class="foot-links">
+      <a href="../privacy.html">Privacy Policy</a>
+      <a href="../terms.html">Terms of Service</a>
+    </div>
+    <div class="foot-social">
+      <a href="https://www.instagram.com/dmxremapper" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <defs>
+            <radialGradient id="igGrad" cx="30%" cy="107%" r="150%">
+              <stop offset="0%" stop-color="#FED576"/>
+              <stop offset="26%" stop-color="#F47133"/>
+              <stop offset="50%" stop-color="#BC3081"/>
+              <stop offset="76%" stop-color="#4C63D2"/>
+              <stop offset="100%" stop-color="#4C63D2"/>
+            </radialGradient>
+          </defs>
+          <rect x="2" y="2" width="20" height="20" rx="6" fill="url(#igGrad)"/>
+          <circle cx="12" cy="12" r="5" fill="none" stroke="#fff" stroke-width="1.6"/>
+          <circle cx="17.3" cy="6.7" r="1.1" fill="#fff"/>
+        </svg>
+        @dmxremapper
+      </a>
+      <a href="mailto:admin@dmxremapper.com">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+          <rect x="3" y="5" width="18" height="14" rx="2"/>
+          <path d="M3 7l9 6 9-6"/>
+        </svg>
+        admin@dmxremapper.com
+      </a>
+    </div>
+    <div class="foot-copy">@JNeves · 2026 · Art-Net™ Designed by and Copyright Artistic Licence Holdings Ltd</div>
+  </div>
+</footer>
+
+<script src="../translations.js"></script>
+<script>
+const io = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+}, { threshold: 0.12 });
+document.querySelectorAll('.reveal').forEach((el, i) => {
+  el.style.transitionDelay = (i % 3) * 0.08 + 's';
+  io.observe(el);
+});
+
+/* --- i18n --- */
+const langMenu = document.getElementById('langMenu');
+const langBtn = document.getElementById('langBtn');
+langBtn.addEventListener('click', (e) => { e.stopPropagation(); langMenu.classList.toggle('open'); });
+document.addEventListener('click', () => langMenu.classList.remove('open'));
+
+let _orig = null;
+function setLang(l) {
+  if (!_orig) {
+    _orig = {};
+    document.querySelectorAll('[data-i]').forEach(e => { _orig[e.dataset.i] = e.innerHTML; });
+  }
+  const dict = (l === 'pt') ? _orig : (window.I18N || {})[l];
+  if (!dict) return;
+  document.querySelectorAll('[data-i]').forEach(e => {
+    const t = (dict[e.dataset.i] !== undefined) ? dict[e.dataset.i] : _orig[e.dataset.i];
+    if (t !== undefined) e.innerHTML = t;
+  });
+  document.documentElement.lang = l;
+  try { localStorage.setItem('siteLang', l); } catch (_) {}
+  document.getElementById('langCur').textContent = l.toUpperCase();
+  langMenu.classList.remove('open');
+}
+document.querySelectorAll('#langMenu button').forEach(b => b.addEventListener('click', () => setLang(b.dataset.lang)));
+try { const s = localStorage.getItem('siteLang') || 'en'; if (s !== 'pt') setLang(s); } catch (_) { setLang('en'); }
+</script>
+<script data-goatcounter="https://dmxremapper.goatcounter.com/count"
+        async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
