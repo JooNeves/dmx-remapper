@@ -19,10 +19,11 @@ body{min-height:100vh;font-family:Inter,system-ui,sans-serif;color:#f4ecff;backg
 .g1{width:600px;height:300px;background:#7b3bff;left:-80px;top:60px}
 .g2{width:500px;height:260px;background:#ff4fa3;right:-60px;bottom:40px}
 main{position:relative;z-index:1;flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:60px 24px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 h1{font-family:Syne,sans-serif;font-weight:800;font-size:clamp(44px,8vw,72px);letter-spacing:-.01em}
-.grid{display:flex;flex-wrap:wrap;justify-content:center;gap:48px 56px;margin-top:60px;max-width:900px}
-.app{width:150px;text-decoration:none;color:inherit;display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center}
-.app img{width:112px;height:112px;border-radius:26px;box-shadow:0 0 0 1px rgba(255,255,255,.12),0 24px 60px rgba(190,90,255,.3);transition:transform .25s,box-shadow .25s}
+.grid{display:flex;flex-wrap:wrap;justify-content:center;gap:48px 56px;max-width:900px}
+.app{width:170px;text-decoration:none;color:inherit;display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center}
+.app img{width:132px;height:132px;border-radius:26px;box-shadow:0 0 0 1px rgba(255,255,255,.12),0 24px 60px rgba(190,90,255,.3);transition:transform .25s,box-shadow .25s}
 .app:hover img,.app:focus-visible img{transform:translateY(-6px) scale(1.04);box-shadow:0 0 0 1px rgba(255,255,255,.25),0 30px 80px rgba(190,90,255,.5)}
 .app b{font-family:Syne,sans-serif;font-weight:700;font-size:17px}
 footer{position:relative;z-index:1;display:flex;flex-wrap:wrap;justify-content:center;gap:8px 22px;font-size:12px;padding:22px}
@@ -32,7 +33,7 @@ footer a{color:#7d6a99;text-decoration:none}footer a:hover{color:#f4ecff}
 <body>
 <div class="stage" aria-hidden="true"><div class="glow g1"></div><div class="glow g2"></div></div>
 <main>
-  <h1>JNeves</h1>
+  <h1 class="sr">JNeves</h1>
   <nav class="grid" aria-label="Apps">
     <a class="app" href="dmx-remapper/"><img src="Logos/B_icon_256.png" alt=""><b>DMX Remapper</b></a>
     <a class="app" href="liverig3d/"><img src="liverig3d/logo-256.png" alt=""><b>LiveRig3D</b></a>
