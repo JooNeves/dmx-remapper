@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs>
+    <linearGradient id="beam" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffb347" stop-opacity="0.95"/>
+      <stop offset="1" stop-color="#f08c1e" stop-opacity="0.05"/>
+    </linearGradient>
+  </defs>
+  <rect width="256" height="256" rx="56" fill="#16191d"/>
+  <!-- truss: duas cordas e diagonais -->
+  <g stroke="#e6e9ec" stroke-width="7" stroke-linecap="round" fill="none">
+    <line x1="34" y1="58" x2="222" y2="58"/>
+    <line x1="34" y1="88" x2="222" y2="88"/>
+    <polyline points="34,88 58,58 82,88 106,58 130,88 154,58 178,88 202,58 222,88" stroke-width="5"/>
+  </g>
+  <!-- aparelho -->
+  <rect x="112" y="94" width="32" height="22" rx="5" fill="#f08c1e"/>
+  <!-- feixe -->
+  <polygon points="116,116 140,116 196,214 60,214" fill="url(#beam)"/>
+  <ellipse cx="128" cy="214" rx="70" ry="12" fill="#f08c1e" opacity="0.55"/>
+</svg>

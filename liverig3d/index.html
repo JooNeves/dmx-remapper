@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LiveRig3D — Cálculo de cargas de rigging em 3D</title>
+<meta name="description" content="LiveRig3D: app de secretária para cálculo de cargas de rigging, CAD, simulação de luz e layouts. macOS e Windows.">
+<link rel="icon" type="image/svg+xml" href="logo.svg">
+<style>
+/* Tema tirado da app LiveRig3D (apps/desktop/src/Style.cpp, tema escuro) */
+:root {
+  --window: #2b2d30;
+  --panel: #232528;
+  --panel2: #313438;
+  --border: #17181a;
+  --ink: #dde1e5;
+  --muted: #939ba3;
+  --accent: #4d9bf0;
+  --orange: #f08c1e;
+  --view: #151618;
+  --modebg: #151618;
+  --grid-minor: #222427;
+  --grid-major: #313439;
+  --dialog: #262b33;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+/* A app usa a letra do sistema (Qt): Segoe UI no Windows, SF no Mac; mono Menlo/Consolas */
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  background: var(--view); color: var(--ink); font-size: 15px; line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+.mono { font-family: Menlo, Consolas, "SF Mono", monospace; }
+a { color: var(--accent); }
+
+/* Barra dos modos, como na app */
+.modebar { position: sticky; top: 0; z-index: 20; background: var(--modebg); border-bottom: 1px solid var(--border); }
+.modebar-in { max-width: 1180px; margin: 0 auto; padding: 8px 24px; display: flex; align-items: center; gap: 14px; }
+.appname { display: flex; align-items: center; gap: 9px; font-weight: 700; color: var(--ink); text-decoration: none; padding-right: 6px; }
+.appname img { width: 26px; height: 26px; border-radius: 6px; }
+.appname b { color: var(--orange); font-weight: 700; }
+.modes { display: flex; flex-wrap: wrap; }
+.modes a { color: #d8dbdf; background: #232427; border: 1px solid #3c4045; margin-right: -1px; padding: 4px 16px; font-weight: 600; font-size: 13px; text-decoration: none; }
+.modes a:hover { background: #34373b; }
+.modes a.on { background: var(--orange); border-color: var(--orange); color: #141414; }
+.spacer { flex: 1; }
+.home { color: var(--muted); font-size: 13px; text-decoration: none; }
+.home:hover { color: var(--ink); }
+@media (max-width: 860px) { .modes { display: none; } }
+
+/* Vista 3D: grelha como a da app */
+.hero {
+  position: relative; overflow: hidden; border-bottom: 1px solid var(--border);
+  background-color: var(--view);
+  background-image:
+    linear-gradient(var(--grid-major) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-major) 1px, transparent 1px),
+    linear-gradient(var(--grid-minor) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-minor) 1px, transparent 1px);
+  background-size: 100px 100px, 100px 100px, 20px 20px, 20px 20px;
+}
+.hero::after { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 30%, transparent 30%, var(--view) 85%); pointer-events: none; }
+.hero-in { position: relative; z-index: 1; max-width: 1180px; margin: 0 auto; padding: 90px 24px 80px; display: grid; grid-template-columns: 1.1fr .9fr; gap: 40px; align-items: center; }
+@media (max-width: 860px) { .hero-in { grid-template-columns: 1fr; padding-top: 50px; } }
+.tag { display: inline-block; font-size: 12px; color: var(--orange); border: 1px solid var(--orange); padding: 2px 10px; margin-bottom: 18px; letter-spacing: .04em; }
+h1 { font-size: clamp(40px, 6vw, 64px); line-height: 1.02; letter-spacing: -.02em; font-weight: 700; }
+h1 b { color: var(--orange); }
+.sub { color: var(--muted); font-size: 18px; margin: 18px 0 30px; max-width: 520px; }
+.btns { display: flex; gap: 10px; flex-wrap: wrap; }
+.btn { display: inline-block; padding: 9px 20px; border-radius: 2px; font-weight: 600; text-decoration: none; font-size: 14px; border: 1px solid var(--border); }
+.btn.primary { background: var(--orange); color: #141414; border-color: var(--orange); }
+.btn.primary:hover { filter: brightness(1.08); }
+.btn.ghost { background: var(--panel2); color: var(--ink); }
+.btn.ghost:hover { border-color: var(--accent); }
+.platforms { color: var(--muted); font-size: 13px; margin-top: 16px; }
+.hero-logo { justify-self: center; width: min(360px, 80%); filter: drop-shadow(0 30px 60px rgba(240,140,30,.18)); }
+
+/* Painéis como os docks da app: título com barra laranja à esquerda */
+.wrap { max-width: 1180px; margin: 0 auto; padding: 0 24px; }
+section { padding: 70px 0; }
+.sec-title { color: var(--orange); font-weight: 700; font-size: 13px; letter-spacing: .08em; text-transform: uppercase; padding-bottom: 6px; border-bottom: 1px solid var(--panel2); margin-bottom: 26px; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 14px; }
+.dock { background: var(--panel); border: 1px solid var(--border); }
+.dock summary { list-style: none; cursor: pointer; }
+.dock summary::-webkit-details-marker { display: none; }
+.dock h3 { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+.dock .more { font-size: 12px; font-weight: 500; color: var(--muted); white-space: nowrap; }
+.dock .more::after { content: " ▸"; color: var(--orange); }
+.dock summary:hover .more, .dock[open] .more { color: var(--ink); }
+.dock[open] .more::after { content: " ▾"; }
+.dock[open] { grid-column: 1 / -1; border-color: #3c4045; }
+.dock img { display: block; width: calc(100% - 24px); height: auto; margin: 0 12px 14px; border: 1px solid var(--border); }
+.dock .shots { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 440px), 1fr)); gap: 12px; margin: 0 12px 14px; }
+.dock .shots figure { margin: 0; }
+.dock .shots img { width: 100%; margin: 0; }
+.dock .shots figcaption { color: var(--muted); font-size: 12px; padding: 5px 2px 0; }
+.dock h3 { background: var(--window); font-size: 14px; font-weight: 600; padding: 6px 10px 6px 9px; border-left: 3px solid var(--orange); border-bottom: 1px solid var(--border); }
+.dock p { color: var(--muted); font-size: 14px; padding: 12px 12px 14px; }
+
+.status { background: var(--modebg); border-top: 1px solid var(--border); color: #c4c8cc; font-size: 12.5px; }
+.status-in { max-width: 1180px; margin: 0 auto; padding: 6px 24px; display: flex; flex-wrap: wrap; gap: 0; }
+.status-in span, .status-in a { padding: 0 12px; border-left: 1px solid #2c2f33; color: #c4c8cc; text-decoration: none; }
+.status-in span:first-child { padding-left: 0; border-left: none; }
+.status-in a:hover { color: var(--orange); }
+
+/* Show de início: as capturas da app passam sozinhas */
+.hero-in.show-on { grid-template-columns: 1fr; gap: 34px; padding-bottom: 60px; }
+.hero-in.show-on .sub { max-width: 720px; }
+.show { position: relative; border: 1px solid #3c4045; background: var(--panel); box-shadow: 0 40px 90px rgba(0,0,0,.55), 0 0 0 1px rgba(240,140,30,.08); }
+.show-bar { display: flex; align-items: center; gap: 8px; background: var(--modebg); border-bottom: 1px solid var(--border); padding: 7px 12px; font-size: 12.5px; color: var(--muted); }
+.show-bar i { width: 10px; height: 10px; border-radius: 50%; background: #3c4045; display: inline-block; }
+.show-bar b { color: var(--ink); font-weight: 600; margin-left: 6px; }
+.show-bar .show-mode { margin-left: auto; color: #141414; background: var(--orange); padding: 1px 10px; font-weight: 600; }
+.show-stage { position: relative; aspect-ratio: 16 / 10; overflow: hidden; background: var(--view); }
+.show-stage img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transform: scale(1.06); transition: opacity 1.1s ease, transform 6s ease-out; }
+.show-stage img.on { opacity: 1; transform: scale(1); }
+.show-cap { position: absolute; left: 0; right: 0; bottom: 0; padding: 40px 20px 16px; background: linear-gradient(transparent, rgba(10,10,12,.88)); display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; }
+.show-cap span { font-size: 15px; color: var(--ink); }
+.show-cap span b { color: var(--orange); margin-right: 8px; }
+.show-dots { display: flex; gap: 6px; }
+.show-dots button { width: 22px; height: 4px; border: 0; background: rgba(255,255,255,.25); cursor: pointer; padding: 0; }
+.show-dots.many button { width: 8px; }
+.show-dots { flex-wrap: wrap; max-width: 60%; justify-content: flex-end; }
+.show-dots button.on { background: var(--orange); }
+.show-prog { position: absolute; left: 0; top: 0; height: 2px; background: var(--orange); width: 0; }
+.show-prog.run { width: 100%; transition: width linear; }
+@media (max-width: 600px) { .show-cap { flex-direction: column; align-items: flex-start; } .show-bar .show-mode { display: none; } }
+@media (prefers-reduced-motion: reduce) { .show-stage img { transition: opacity .3s; transform: none !important; } }
+</style>
+</head>
+<body>
+
+<header class="modebar">
+  <div class="modebar-in">
+    <a class="appname" href="./"><img src="logo.svg" alt=""><span>Live<b>Rig</b>3D</span></a>
+    <nav class="modes">
+      <a href="#cad" class="on">CAD</a>
+      <a href="#rigging">Rigging</a>
+      <a href="#simulacao">Simulação</a>
+      <a href="#live">Live</a>
+      <a href="#layouts">Layouts</a>
+      <a href="#equipamento">Equipamento</a>
+    </nav>
+    <div class="spacer"></div>
+    <a class="home" href="../">← Início</a>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="hero-in show-on">
+    <div>
+      <span class="tag">macOS · Windows</span>
+      <h1>Live<b>Rig</b>3D</h1>
+      <p class="sub">App de secretária para cálculo de cargas de rigging, com CAD em 3D, simulação de luz, Live por Art-Net e sACN, e relatórios em PDF.</p>
+      <div class="btns">
+        <a class="btn primary" href="mailto:admin@dmxremapper.com?subject=LiveRig3D">Pedir informações</a>
+        <a class="btn ghost" href="#cad">Ver o que faz</a>
+      </div>
+    </div>
+    <div class="show" id="show" aria-roledescription="apresentação">
+    <div class="show-bar"><i></i><i></i><i></i><b>LiveRig3D</b><span class="show-mode" id="showMode">CAD</span></div>
+    <div class="show-stage">
+      <div class="show-prog" id="showProg"></div>
+      <img src="imagens/areas/cad-1.jpg" alt="LiveRig3D — Vista 3D do show" data-mode="CAD" data-title="Vista 3D do show" class="on">
+      <img data-src="imagens/areas/cad-2.jpg" alt="LiveRig3D — Truss escolhido e as suas propriedades" data-mode="CAD" data-title="Truss escolhido e as suas propriedades">
+      <img data-src="imagens/areas/cad-3.jpg" alt="LiveRig3D — Planta" data-mode="CAD" data-title="Planta">
+      <img data-src="imagens/areas/rigging-1.jpg" alt="LiveRig3D — Cargas e reações" data-mode="Rigging" data-title="Cargas e reações">
+      <img data-src="imagens/areas/rigging-2.jpg" alt="LiveRig3D — Momento fletor" data-mode="Rigging" data-title="Momento fletor">
+      <img data-src="imagens/areas/rigging-3.jpg" alt="LiveRig3D — Flecha e elementos" data-mode="Rigging" data-title="Flecha e elementos">
+      <img data-src="imagens/areas/rigging-4.jpg" alt="LiveRig3D — Truss escolhido e lista de motores" data-mode="Rigging" data-title="Truss escolhido e lista de motores">
+      <img data-src="imagens/areas/patch-2.jpg" alt="LiveRig3D — Grelha do universo e lista de fixtures" data-mode="Patch" data-title="Grelha do universo e lista de fixtures">
+      <img data-src="imagens/areas/patch-1.jpg" alt="LiveRig3D — Patch" data-mode="Patch" data-title="Patch">
+      <img data-src="imagens/areas/sim-leque.jpg" alt="LiveRig3D — Leque de feixes brancos e colunas azuis, visto de frente" data-mode="Simulação" data-title="Leque de feixes brancos e colunas azuis, visto de frente">
+      <img data-src="imagens/areas/sim-cruz.jpg" alt="LiveRig3D — Feixes vermelhos a cruzar no alto e colunas douradas" data-mode="Simulação" data-title="Feixes vermelhos a cruzar no alto e colunas douradas">
+      <img data-src="imagens/areas/sim-3d.jpg" alt="LiveRig3D — Feixes a cruzar vistos em 3D" data-mode="Simulação" data-title="Feixes a cruzar vistos em 3D">
+      <img data-src="imagens/areas/live-1.jpg" alt="LiveRig3D — Live: o mesmo show de frente e em 3D, com a ligação à mesa" data-mode="Live" data-title="O mesmo show de frente e em 3D, com a ligação à mesa">
+      <img data-src="imagens/areas/layout-1.jpg" alt="LiveRig3D — Capa" data-mode="Layouts" data-title="Capa">
+      <img data-src="imagens/areas/layout-2.jpg" alt="LiveRig3D — Folha de rigging" data-mode="Layouts" data-title="Folha de rigging">
+      <img data-src="imagens/areas/layout-3.jpg" alt="LiveRig3D — Frente, lado, planta e 3D" data-mode="Layouts" data-title="Frente, lado, planta e 3D">
+      <img data-src="imagens/areas/layout-4.jpg" alt="LiveRig3D — Patch" data-mode="Layouts" data-title="Patch">
+      <img data-src="imagens/areas/equipamento-1.jpg" alt="LiveRig3D — Lista de equipamento" data-mode="Equipamento" data-title="Lista de equipamento">
+      <img data-src="imagens/areas/dados-1.jpg" alt="LiveRig3D — Pontos" data-mode="Dados" data-title="Pontos">
+      <img data-src="imagens/areas/dados-2.jpg" alt="LiveRig3D — Polvos de power" data-mode="Dados" data-title="Polvos de power">
+      <img data-src="imagens/areas/relatorio-1.jpg" alt="LiveRig3D — Relatório" data-mode="Relatório" data-title="Relatório">
+      <div class="show-cap"><span id="showCap"><b>1/21</b>Vista 3D do show</span><div class="show-dots" id="showDots"></div></div>
+    </div>
+  </div>
+  </div>
+</div>
+
+<section id="cad">
+  <div class="wrap">
+    <div class="sec-title">O que faz</div>
+    <div class="grid">
+      <details class="dock"><summary><h3>CAD em 3D<span class="more">Ver na app</span></h3><p>Truss, pre-rigs, vigas, bridles, motores e cargas, desenhados numa vista 3D com encaixes, cotas, layers e scenes.</p></summary><div class="shots"><figure><img src="imagens/areas/cad-1.jpg" alt="Vista 3D do show" loading="lazy"><figcaption>Vista 3D do show</figcaption></figure><figure><img src="imagens/areas/cad-2.jpg" alt="Truss escolhido e as suas propriedades" loading="lazy"><figcaption>Truss escolhido e as suas propriedades</figcaption></figure><figure><img src="imagens/areas/cad-3.jpg" alt="Planta" loading="lazy"><figcaption>Planta</figcaption></figure></div></details>
+      <details class="dock" id="rigging"><summary><h3>Rigging<span class="more">Ver na app</span></h3><p>Cálculo das cargas em cada motor e em cada truss: momento, esforço transverso, flecha e utilização, com o pior caso de cada ponto.</p></summary><div class="shots"><figure><img src="imagens/areas/rigging-1.jpg" alt="Cargas e reações" loading="lazy"><figcaption>Cargas e reações</figcaption></figure><figure><img src="imagens/areas/rigging-2.jpg" alt="Momento fletor" loading="lazy"><figcaption>Momento fletor</figcaption></figure><figure><img src="imagens/areas/rigging-3.jpg" alt="Flecha e elementos" loading="lazy"><figcaption>Flecha e elementos</figcaption></figure><figure><img src="imagens/areas/rigging-4.jpg" alt="Truss escolhido e lista de motores" loading="lazy"><figcaption>Truss escolhido e lista de motores</figcaption></figure></div></details>
+      <details class="dock"><summary><h3>Importar<span class="more">Ver na app</span></h3><p>DWG, DXF, MVR, GDTF, PDF, imagens e modelos 3D (STL, OBJ, glTF/GLB, STEP, IGES, 3DM).</p></summary></details>
+      <details class="dock" id="simulacao"><summary><h3>Simulação<span class="more">Ver na app</span></h3><p>Aparelhos com o GDTF do fabricante: cor, gobos, prisma, zoom e feixes no fumo, com looks e câmaras guardadas.</p></summary><div class="shots"><figure><img src="imagens/areas/sim-leque.jpg" alt="Leque de feixes brancos e colunas azuis, visto de frente" loading="lazy"><figcaption>Leque de feixes brancos e colunas azuis, visto de frente</figcaption></figure><figure><img src="imagens/areas/sim-cruz.jpg" alt="Feixes vermelhos a cruzar no alto e colunas douradas" loading="lazy"><figcaption>Feixes vermelhos a cruzar no alto e colunas douradas</figcaption></figure><figure><img src="imagens/areas/sim-3d.jpg" alt="Feixes a cruzar vistos em 3D" loading="lazy"><figcaption>Feixes a cruzar vistos em 3D</figcaption></figure></div></details>
+      <details class="dock" id="patch"><summary><h3>Patch<span class="more">Ver na app</span></h3><p>Fixture ID, universo e endereço de cada aparelho, com a grelha do universo e o patch seguido aos escolhidos.</p></summary><div class="shots"><figure><img src="imagens/areas/patch-2.jpg" alt="Grelha do universo e lista de fixtures" loading="lazy"><figcaption>Grelha do universo e lista de fixtures</figcaption></figure><figure><img src="imagens/areas/patch-1.jpg" alt="Patch" loading="lazy"><figcaption>Patch</figcaption></figure></div></details>
+      <details class="dock" id="live"><summary><h3>Live<span class="more">Ver na app</span></h3><p>Recebe Art-Net e sACN da mesa e mostra o espetáculo em tempo real na vista 3D.</p></summary><div class="shots"><figure><img src="imagens/areas/live-1.jpg" alt="O mesmo show de frente e em 3D, com a ligação à mesa" loading="lazy"><figcaption>O mesmo show de frente e em 3D, com a ligação à mesa</figcaption></figure></div></details>
+      <details class="dock" id="layouts"><summary><h3>Layouts e relatórios<span class="more">Ver na app</span></h3><p>Folhas com vistas, carimbo, legendas e tabelas de motores e material, exportadas em PDF, CSV e DWG/DXF.</p></summary><div class="shots"><figure><img src="imagens/areas/layout-1.jpg" alt="Capa" loading="lazy"><figcaption>Capa</figcaption></figure><figure><img src="imagens/areas/layout-2.jpg" alt="Folha de rigging" loading="lazy"><figcaption>Folha de rigging</figcaption></figure><figure><img src="imagens/areas/layout-3.jpg" alt="Frente, lado, planta e 3D" loading="lazy"><figcaption>Frente, lado, planta e 3D</figcaption></figure><figure><img src="imagens/areas/layout-4.jpg" alt="Patch" loading="lazy"><figcaption>Patch</figcaption></figure><figure><img src="imagens/areas/relatorio-1.jpg" alt="Relatório" loading="lazy"><figcaption>Relatório</figcaption></figure></div></details>
+      <details class="dock" id="equipamento"><summary><h3>Equipamento e Power<span class="more">Ver na app</span></h3><p>Lista de material, stock por armazém, distribuição de energia por distros e polvos, e motores com os seus comandos.</p></summary><div class="shots"><figure><img src="imagens/areas/equipamento-1.jpg" alt="Lista de equipamento" loading="lazy"><figcaption>Lista de equipamento</figcaption></figure><figure><img src="imagens/areas/dados-2.jpg" alt="Polvos de power" loading="lazy"><figcaption>Polvos de power</figcaption></figure><figure><img src="imagens/areas/dados-1.jpg" alt="Pontos" loading="lazy"><figcaption>Pontos</figcaption></figure></div></details>
+      <details class="dock"><summary><h3>Biblioteca<span class="more">Ver na app</span></h3><p>Truss por marca com os comprimentos à venda, motores, panos e telas, line arrays, painéis LED e andaimes Layher e ADAPT.</p></summary></details>
+    </div>
+  </div>
+</section>
+
+<footer class="status">
+  <div class="status-in">
+    <span>LiveRig3D</span>
+    <span>@JNeves · 2026</span>
+    <a href="../privacy.html">Privacy Policy</a>
+    <a href="../terms.html">Terms of Service</a>
+    <a href="mailto:admin@dmxremapper.com">admin@dmxremapper.com</a>
+    <a href="../">Início</a>
+  </div>
+</footer>
+<script>
+(function(){
+  var show=document.getElementById('show'); if(!show) return;
+  var imgs=show.querySelectorAll('.show-stage img'), dots=document.getElementById('showDots'),
+      cap=document.getElementById('showCap'), mode=document.getElementById('showMode'),
+      prog=document.getElementById('showProg'), i=0, t=null, ms=4500, paused=false;
+  var still=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  imgs.forEach(function(im,k){ var b=document.createElement('button'); b.setAttribute('aria-label',im.dataset.title);
+    b.onclick=function(){ go(k); }; dots.appendChild(b); });
+  if(imgs.length>16) dots.classList.add('many');
+  function load(im){ if(im.dataset.src){ im.src=im.dataset.src; im.removeAttribute('data-src'); } }
+  function bar(){ prog.classList.remove('run'); prog.style.transitionDuration='0s'; prog.style.width='0';
+    if(paused||still) return; void prog.offsetWidth; prog.style.transitionDuration=ms+'ms'; prog.classList.add('run'); prog.style.width='100%'; }
+  function go(k){ imgs[i].classList.remove('on'); dots.children[i].classList.remove('on');
+    i=(k+imgs.length)%imgs.length; var im=imgs[i]; load(im); load(imgs[(i+1)%imgs.length]); im.classList.add('on'); dots.children[i].classList.add('on');
+    cap.innerHTML='<b>'+(i+1)+'/'+imgs.length+'</b>'+im.dataset.title; mode.textContent=im.dataset.mode;
+    clearTimeout(t); bar(); if(!paused&&!still) t=setTimeout(function(){ go(i+1); },ms); }
+  show.addEventListener('mouseenter',function(){ paused=true; clearTimeout(t); bar(); });
+  show.addEventListener('mouseleave',function(){ paused=false; go(i); });
+  go(0);
+})();
+</script>
+<script data-goatcounter="https://dmxremapper.goatcounter.com/count"
+        async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
