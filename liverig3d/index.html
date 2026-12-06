@@ -99,6 +99,30 @@ section { padding: 70px 0; }
 .status-in span, .status-in a { padding: 0 12px; border-left: 1px solid #2c2f33; color: #c4c8cc; text-decoration: none; }
 .status-in span:first-child { padding-left: 0; border-left: none; }
 .status-in a:hover { color: var(--orange); }
+
+/* Show de início: as capturas da app passam sozinhas */
+.hero-in.show-on { grid-template-columns: 1fr; gap: 34px; padding-bottom: 60px; }
+.hero-in.show-on .sub { max-width: 720px; }
+.show { position: relative; border: 1px solid #3c4045; background: var(--panel); box-shadow: 0 40px 90px rgba(0,0,0,.55), 0 0 0 1px rgba(240,140,30,.08); }
+.show-bar { display: flex; align-items: center; gap: 8px; background: var(--modebg); border-bottom: 1px solid var(--border); padding: 7px 12px; font-size: 12.5px; color: var(--muted); }
+.show-bar i { width: 10px; height: 10px; border-radius: 50%; background: #3c4045; display: inline-block; }
+.show-bar b { color: var(--ink); font-weight: 600; margin-left: 6px; }
+.show-bar .show-mode { margin-left: auto; color: #141414; background: var(--orange); padding: 1px 10px; font-weight: 600; }
+.show-stage { position: relative; aspect-ratio: 16 / 10; overflow: hidden; background: var(--view); }
+.show-stage img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transform: scale(1.06); transition: opacity 1.1s ease, transform 6s ease-out; }
+.show-stage img.on { opacity: 1; transform: scale(1); }
+.show-cap { position: absolute; left: 0; right: 0; bottom: 0; padding: 40px 20px 16px; background: linear-gradient(transparent, rgba(10,10,12,.88)); display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; }
+.show-cap span { font-size: 15px; color: var(--ink); }
+.show-cap span b { color: var(--orange); margin-right: 8px; }
+.show-dots { display: flex; gap: 6px; }
+.show-dots button { width: 22px; height: 4px; border: 0; background: rgba(255,255,255,.25); cursor: pointer; padding: 0; }
+.show-dots.many button { width: 8px; }
+.show-dots { flex-wrap: wrap; max-width: 60%; justify-content: flex-end; }
+.show-dots button.on { background: var(--orange); }
+.show-prog { position: absolute; left: 0; top: 0; height: 2px; background: var(--orange); width: 0; }
+.show-prog.run { width: 100%; transition: width linear; }
+@media (max-width: 600px) { .show-cap { flex-direction: column; align-items: flex-start; } .show-bar .show-mode { display: none; } }
+@media (prefers-reduced-motion: reduce) { .show-stage img { transition: opacity .3s; transform: none !important; } }
 </style>
 </head>
 <body>
@@ -120,7 +144,7 @@ section { padding: 70px 0; }
 </header>
 
 <div class="hero">
-  <div class="hero-in">
+  <div class="hero-in show-on">
     <div>
       <span class="tag">macOS · Windows</span>
       <h1>Live<b>Rig</b>3D</h1>
@@ -130,7 +154,51 @@ section { padding: 70px 0; }
         <a class="btn ghost" href="#cad">Ver o que faz</a>
       </div>
     </div>
-    <img class="hero-logo" src="logo.svg" alt="LiveRig3D">
+    <div class="show" id="show" aria-roledescription="apresentação">
+    <div class="show-bar"><i></i><i></i><i></i><b>LiveRig3D</b><span class="show-mode" id="showMode">CAD</span></div>
+    <div class="show-stage">
+      <div class="show-prog" id="showProg"></div>
+      <img src="imagens/show/cad-iso.jpg" alt="LiveRig3D — CAD em 3D" data-mode="CAD" data-title="CAD em 3D" class="on">
+      <img data-src="imagens/show/cad-iso-2.jpg" alt="LiveRig3D — CAD em 3D" data-mode="CAD" data-title="CAD em 3D">
+      <img data-src="imagens/show/cad-publico.jpg" alt="LiveRig3D — Vista do público" data-mode="CAD" data-title="Vista do público">
+      <img data-src="imagens/show/cad-alto.jpg" alt="LiveRig3D — Vista de cima, em perspetiva" data-mode="CAD" data-title="Vista de cima, em perspetiva">
+      <img data-src="imagens/show/cad-planta.jpg" alt="LiveRig3D — Planta" data-mode="CAD" data-title="Planta">
+      <img data-src="imagens/show/cad-truss-escolhido.jpg" alt="LiveRig3D — Truss escolhido e as suas propriedades" data-mode="CAD" data-title="Truss escolhido e as suas propriedades">
+      <img data-src="imagens/show/cad-fixture-escolhido.jpg" alt="LiveRig3D — Aparelho escolhido e as suas propriedades" data-mode="CAD" data-title="Aparelho escolhido e as suas propriedades">
+      <img data-src="imagens/show/cad-traco.jpg" alt="LiveRig3D — Vista a traço" data-mode="CAD" data-title="Vista a traço">
+      <img data-src="imagens/show/cad-feixes.jpg" alt="LiveRig3D — Feixes no CAD" data-mode="CAD" data-title="Feixes no CAD">
+      <img data-src="imagens/show/rigging-mapa.jpg" alt="LiveRig3D — Mapa de utilização" data-mode="Rigging" data-title="Mapa de utilização">
+      <img data-src="imagens/show/rigging-flecha.jpg" alt="LiveRig3D — Flecha" data-mode="Rigging" data-title="Flecha">
+      <img data-src="imagens/show/rigging-momento.jpg" alt="LiveRig3D — Momento fletor" data-mode="Rigging" data-title="Momento fletor">
+      <img data-src="imagens/show/rigging-transverso.jpg" alt="LiveRig3D — Esforço transverso" data-mode="Rigging" data-title="Esforço transverso">
+      <img data-src="imagens/show/rigging-planta.jpg" alt="LiveRig3D — Rigging em planta" data-mode="Rigging" data-title="Rigging em planta">
+      <img data-src="imagens/show/rigging-truss.jpg" alt="LiveRig3D — Truss escolhido" data-mode="Rigging" data-title="Truss escolhido">
+      <img data-src="imagens/show/rigging-isolado.jpg" alt="LiveRig3D — Elemento isolado" data-mode="Rigging" data-title="Elemento isolado">
+      <img data-src="imagens/show/rigging-tab1.jpg" alt="LiveRig3D — Pontos e motores" data-mode="Rigging" data-title="Pontos e motores">
+      <img data-src="imagens/show/rigging-tab2.jpg" alt="LiveRig3D — Lista de motores" data-mode="Rigging" data-title="Lista de motores">
+      <img data-src="imagens/show/rigging-tab3.jpg" alt="LiveRig3D — Elementos" data-mode="Rigging" data-title="Elementos">
+      <img data-src="imagens/show/rigging-tab4.jpg" alt="LiveRig3D — Verificação" data-mode="Rigging" data-title="Verificação">
+      <img data-src="imagens/show/sim-azul-branco.jpg" alt="LiveRig3D — Spots e washes" data-mode="Simulação" data-title="Spots e washes">
+      <img data-src="imagens/show/sim-outro-lado.jpg" alt="LiveRig3D — Spots e washes, do outro lado" data-mode="Simulação" data-title="Spots e washes, do outro lado">
+      <img data-src="imagens/show/sim-publico.jpg" alt="LiveRig3D — Vista do público" data-mode="Simulação" data-title="Vista do público">
+      <img data-src="imagens/show/sim-leque.jpg" alt="LiveRig3D — Leque" data-mode="Simulação" data-title="Leque">
+      <img data-src="imagens/show/sim-leque-publico.jpg" alt="LiveRig3D — Leque, vista do público" data-mode="Simulação" data-title="Leque, vista do público">
+      <img data-src="imagens/show/sim-cruzados.jpg" alt="LiveRig3D — Feixes cruzados" data-mode="Simulação" data-title="Feixes cruzados">
+      <img data-src="imagens/show/sim-alto.jpg" alt="LiveRig3D — Vista de cima" data-mode="Simulação" data-title="Vista de cima">
+      <img data-src="imagens/show/live.jpg" alt="LiveRig3D — Patch e universos" data-mode="Live" data-title="Patch e universos">
+      <img data-src="imagens/show/layout-1.jpg" alt="LiveRig3D — Layouts, folha 1" data-mode="Layouts" data-title="Layouts, folha 1">
+      <img data-src="imagens/show/layout-2.jpg" alt="LiveRig3D — Layouts, folha 2" data-mode="Layouts" data-title="Layouts, folha 2">
+      <img data-src="imagens/show/layout-3.jpg" alt="LiveRig3D — Layouts, folha 3" data-mode="Layouts" data-title="Layouts, folha 3">
+      <img data-src="imagens/show/layout-4.jpg" alt="LiveRig3D — Layouts, folha 4" data-mode="Layouts" data-title="Layouts, folha 4">
+      <img data-src="imagens/show/layout-5.jpg" alt="LiveRig3D — Layouts, folha 5" data-mode="Layouts" data-title="Layouts, folha 5">
+      <img data-src="imagens/show/dados-pontos.jpg" alt="LiveRig3D — Pontos" data-mode="Dados" data-title="Pontos">
+      <img data-src="imagens/show/dados-elementos.jpg" alt="LiveRig3D — Elementos" data-mode="Dados" data-title="Elementos">
+      <img data-src="imagens/show/dados-power.jpg" alt="LiveRig3D — Power" data-mode="Dados" data-title="Power">
+      <img data-src="imagens/show/relatorio.jpg" alt="LiveRig3D — Relatório" data-mode="Relatório" data-title="Relatório">
+      <img data-src="imagens/show/equipamento.jpg" alt="LiveRig3D — Lista de equipamento" data-mode="Equipamento" data-title="Lista de equipamento">
+      <div class="show-cap"><span id="showCap"><b>1/38</b>CAD em 3D</span><div class="show-dots" id="showDots"></div></div>
+    </div>
+  </div>
   </div>
 </div>
 
@@ -138,13 +206,13 @@ section { padding: 70px 0; }
   <div class="wrap">
     <div class="sec-title">O que faz</div>
     <div class="grid">
-      <details class="dock"None><summary><h3>CAD em 3D<span class="more">Ver na app</span></h3><p>Truss reto e curvo, pre-rigs, vigas, bridles, motores e cargas, desenhados numa vista 3D com encaixes, cotas, layers e scenes.</p></summary><img src="imagens/cad-v2.jpg" alt="CAD em 3D no LiveRig3D" loading="lazy"></details>
-      <details class="dock" id="rigging"><summary><h3>Rigging<span class="more">Ver na app</span></h3><p>Cálculo das cargas em cada motor e em cada truss: momento, esforço transverso, flecha e utilização, com o pior caso de cada ponto.</p></summary><img src="imagens/rigging-v2.jpg" alt="Rigging no LiveRig3D" loading="lazy"></details>
+      <details class="dock"None><summary><h3>CAD em 3D<span class="more">Ver na app</span></h3><p>Truss reto e curvo, pre-rigs, vigas, bridles, motores e cargas, desenhados numa vista 3D com encaixes, cotas, layers e scenes.</p></summary><img src="imagens/show/cad-iso.jpg" alt="CAD em 3D no LiveRig3D" loading="lazy"></details>
+      <details class="dock" id="rigging"><summary><h3>Rigging<span class="more">Ver na app</span></h3><p>Cálculo das cargas em cada motor e em cada truss: momento, esforço transverso, flecha e utilização, com o pior caso de cada ponto.</p></summary><img src="imagens/show/rigging-mapa.jpg" alt="Rigging no LiveRig3D" loading="lazy"></details>
       <details class="dock"None><summary><h3>Importar<span class="more">Ver na app</span></h3><p>DWG, DXF, MVR, GDTF, PDF, imagens e modelos 3D (STL, OBJ, glTF/GLB, STEP, IGES, 3DM).</p></summary><img src="imagens/importar.jpg" alt="Importar no LiveRig3D" loading="lazy"></details>
-      <details class="dock" id="simulacao"><summary><h3>Simulação<span class="more">Ver na app</span></h3><p>Aparelhos com o GDTF do fabricante: cor, gobos, prisma, zoom e feixes no fumo, com looks e câmaras guardadas.</p></summary><img src="imagens/simulacao-v2.jpg" alt="Simulação no LiveRig3D" loading="lazy"></details>
-      <details class="dock" id="live"><summary><h3>Live<span class="more">Ver na app</span></h3><p>Recebe Art-Net e sACN da mesa e mostra o espetáculo em tempo real na vista 3D.</p></summary><img src="imagens/live-v2.jpg" alt="Live no LiveRig3D" loading="lazy"></details>
-      <details class="dock" id="layouts"><summary><h3>Layouts e relatórios<span class="more">Ver na app</span></h3><p>Folhas com vistas, carimbo, legendas e tabelas de motores e material, exportadas em PDF, CSV e DWG/DXF.</p></summary><img src="imagens/layouts-v2.jpg" alt="Layouts e relatórios no LiveRig3D" loading="lazy"></details>
-      <details class="dock" id="equipamento"><summary><h3>Equipamento e Power<span class="more">Ver na app</span></h3><p>Lista de material, stock por armazém, distribuição de energia por distros e polvos, e motores com os seus comandos.</p></summary><img src="imagens/equipamento-v2.jpg" alt="Equipamento e Power no LiveRig3D" loading="lazy"></details>
+      <details class="dock" id="simulacao"><summary><h3>Simulação<span class="more">Ver na app</span></h3><p>Aparelhos com o GDTF do fabricante: cor, gobos, prisma, zoom e feixes no fumo, com looks e câmaras guardadas.</p></summary><img src="imagens/show/sim-leque.jpg" alt="Simulação no LiveRig3D" loading="lazy"></details>
+      <details class="dock" id="live"><summary><h3>Live<span class="more">Ver na app</span></h3><p>Recebe Art-Net e sACN da mesa e mostra o espetáculo em tempo real na vista 3D.</p></summary><img src="imagens/show/live.jpg" alt="Live no LiveRig3D" loading="lazy"></details>
+      <details class="dock" id="layouts"><summary><h3>Layouts e relatórios<span class="more">Ver na app</span></h3><p>Folhas com vistas, carimbo, legendas e tabelas de motores e material, exportadas em PDF, CSV e DWG/DXF.</p></summary><img src="imagens/show/layout-3.jpg" alt="Layouts e relatórios no LiveRig3D" loading="lazy"></details>
+      <details class="dock" id="equipamento"><summary><h3>Equipamento e Power<span class="more">Ver na app</span></h3><p>Lista de material, stock por armazém, distribuição de energia por distros e polvos, e motores com os seus comandos.</p></summary><img src="imagens/show/equipamento.jpg" alt="Equipamento e Power no LiveRig3D" loading="lazy"></details>
       <details class="dock"None><summary><h3>Biblioteca<span class="more">Ver na app</span></h3><p>Truss por marca com os comprimentos à venda, motores, panos e telas, line arrays, painéis LED e andaimes Layher e ADAPT.</p></summary><img src="imagens/biblioteca.jpg" alt="Biblioteca no LiveRig3D" loading="lazy"></details>
     </div>
   </div>
@@ -160,6 +228,28 @@ section { padding: 70px 0; }
     <a href="../">Início</a>
   </div>
 </footer>
+<script>
+(function(){
+  var show=document.getElementById('show'); if(!show) return;
+  var imgs=show.querySelectorAll('.show-stage img'), dots=document.getElementById('showDots'),
+      cap=document.getElementById('showCap'), mode=document.getElementById('showMode'),
+      prog=document.getElementById('showProg'), i=0, t=null, ms=4500, paused=false;
+  var still=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  imgs.forEach(function(im,k){ var b=document.createElement('button'); b.setAttribute('aria-label',im.dataset.title);
+    b.onclick=function(){ go(k); }; dots.appendChild(b); });
+  if(imgs.length>16) dots.classList.add('many');
+  function load(im){ if(im.dataset.src){ im.src=im.dataset.src; im.removeAttribute('data-src'); } }
+  function bar(){ prog.classList.remove('run'); prog.style.transitionDuration='0s'; prog.style.width='0';
+    if(paused||still) return; void prog.offsetWidth; prog.style.transitionDuration=ms+'ms'; prog.classList.add('run'); prog.style.width='100%'; }
+  function go(k){ imgs[i].classList.remove('on'); dots.children[i].classList.remove('on');
+    i=(k+imgs.length)%imgs.length; var im=imgs[i]; load(im); load(imgs[(i+1)%imgs.length]); im.classList.add('on'); dots.children[i].classList.add('on');
+    cap.innerHTML='<b>'+(i+1)+'/'+imgs.length+'</b>'+im.dataset.title; mode.textContent=im.dataset.mode;
+    clearTimeout(t); bar(); if(!paused&&!still) t=setTimeout(function(){ go(i+1); },ms); }
+  show.addEventListener('mouseenter',function(){ paused=true; clearTimeout(t); bar(); });
+  show.addEventListener('mouseleave',function(){ paused=false; go(i); });
+  go(0);
+})();
+</script>
 <script data-goatcounter="https://dmxremapper.goatcounter.com/count"
         async src="//gc.zgo.at/count.js"></script>
 </body>
