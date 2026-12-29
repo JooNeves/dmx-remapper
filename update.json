@@ -1,11 +1,11 @@
 {
   "format": "dmxremapper-update",
-  "version": "v98",
+  "version": "v100",
   "date": "2026-12-29",
-  "notes": "Retirado o botão Expandir píxeis. Uma origem continua a poder alimentar vários destinos.",
-  "notesEn": "Removed the Expand pixels button. One source can still feed several destinations.",
-  "url": "https://raw.githubusercontent.com/JooNeves/dmx-remapper/main/windows/DMXRemapper_v98.exe",
-  "sha256": "9a7251245aa4e6b932297315d6e50932ba84daa844a98ccca0a220cfd8059642",
-  "size": 20315679,
-  "sig": "401fe81f9e42ea1a12416ff6c2420e90459b210ab9ab3049850c1e937eaa184e023738ea6429bf477dac09ebe98b3746491d5f9c6e5f77c67a43af64e5a0ad158e8ff7ee2ce8e6a9341cd3f12ede1177de1d78f66e534df457a02107f0bc838eea3bdc8eb9266a62e15e9c1af68e6e1f0b168ebdd1bc69d7ccc1910022098e4ba09071bf52a3c771b562d1415e0e67385355828d205d782485381c43fb0d11c2316ff28ec0eac166a73a7b1a13b1872ac824dfb5efb6299bc2bf4627281f8136a9626ca7ef4f4387cf97cfbbd3fe7bcc4621a4b2501b0c5b04764c468da24b7471b590689eee7d12d13cbe4171ba1ff5b80746e545cb5fd6a400a3f75d666286468b828d0837d1787ebba4ae43df2bce0c366db3985fb0bcd0715370aee3b83387ebe9cea79a8c4fff1e4b24c47ba200ba841b59113d64a4cf26cc47f620e86a4b8ec642262a7a293e68efb0e03a6af5fa6a57a93aff27eadeeb8b3a7a6ccf81ae0dfc639232ed81b81e1ca3ff9d95426e942bd853feb7f46e3f22ec4134ed0c"
+  "notes": "Importar fixtures GDTF (GDTF Share ou ficheiro), ligar por função e nome automático do routing.",
+  "notesEn": "Import GDTF fixtures (GDTF Share or file), link by function and automatic routing names.",
+  "url": "https://raw.githubusercontent.com/JooNeves/dmx-remapper/main/windows/DMXRemapper_v100.exe",
+  "sha256": "20b2a47cfe084eb4d43f89cfa920fe7e437cf26c290f3e6547d6504f0ea2d990",
+  "size": 20352309,
+  "sig": "0171fb7875ff59ad1e20f5be7dd593b80c1b19a47010756e96d01761c2dce958013c30cd8be3a639270bc6b982771bc02ddd91224c9932856d9c59bb7f1f8f668abd460c26be9910e503265ad4f56645bbcf95b63231d8e745b20423411fb52efd2b4e0cb05d946a83a70c32e9742a7c6343bc2818a139f73a6e894a379bc92f8dde60fe3d698a6f4142b17d2445f86729b548ecb70605d51032a7f80ef2b69bfec13a57c1a3c77157f7e2e9459ceeac65a0ec1247ee18e4e4f8fd62616b78b7a09b3c06f64392e65016a9afd949e9615097ed293b9d58cda8f7fee4123affa35a61643d980aa36117c54553feeb9dadf00d199c6eb400294a970356a897315564db1885d6f0a8c901d59a1c2de42db4bb3ec194d89aeb7e2c711505b7014eb16e92bf51e5b3b1f1da2f5448afe3887bb4ea458b9b2f7bfe9ecd2582ab7a4103b163e8163b44e9ff3de9a30d3688aa3a68b70ee94817a20695da8396dbb36a787602cc44059720e9a944e2b96911e6e2f3c4c88a956a73b8061b49defb989d99"
 }
