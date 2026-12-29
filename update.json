@@ -1,0 +1,11 @@
+{
+  "format": "dmxremapper-update",
+  "version": "v97",
+  "date": "2026-12-29",
+  "notes": "Uma origem pode alimentar vários destinos; botão Expandir píxeis; a app atualiza-se sozinha ao abrir.",
+  "notesEn": "One source can feed several destinations; Expand pixels button; the app updates itself on start.",
+  "url": "https://raw.githubusercontent.com/JooNeves/dmx-remapper/main/windows/DMXRemapper_v97.exe",
+  "sha256": "7f228f8072ebaeee79324202beee21ae1b3fbc08d8f139a3ebf0717375eb32fd",
+  "size": 20320156,
+  "sig": "457721b166c081e9dcd98de2adcc9075b5857c62d00cef3b0b910615d639ceeb031ad4eaec29831ea0994830e1769c3269c63df9c9153ff510b867cfaa5437735990b415d89b61192056ad54dfd2f54e39f7bfef8a5151c8bdbe4aa97c10bacb1c5d629ea524225a9c6600a962133b01bff71f5f46dbd2d4e1daaefe3ffc0728d2a41a14887b74eb922c216bfc02c2c308df73f0203e236e9a26a5a00a9277911274868de516edf28855147928d3194339593d3b5dd959acced76331a5a16d9f8b69c30973fde6e130c242eeaa00d4c85a8edaae8070249affb453364ffa28eda8811c2c70442d18a832d0cb5ce06fb773fc09cb4d96d550a80b92f2c057d89afebb59a214540862017727525f78ae2fa749e50e0b1c83bc937eb1ce00623acbb4dada0188d8b5c886cdba24c28386c9fbc396770b34430148a31a49e4f115369a905bf69a5186f7fddf0ff1ae1bba3f42e7c94e4f569212d8599e5085bbcfee21387f6ce2b6d3d96f1381c15df7415afe81b90ee9b39bf04f51e09fdf3461ed"
+}
