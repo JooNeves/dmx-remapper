@@ -418,7 +418,7 @@ code.kbd {
           <button data-lang="ja"><span class="cc">JA</span>日本語</button>
         </div>
       </div>
-      <a href="https://github.com/JooNeves/dmx-remapper/raw/main/windows/DMXRemapper_v100.exe" data-goatcounter-click="download-v100" class="nav-cta">Download</a>
+      <a href="https://github.com/JooNeves/dmx-remapper/raw/main/windows/DMXRemapper_v103.exe" data-goatcounter-click="download-v103" class="nav-cta">Download</a>
     </div>
   </div>
 </nav>
@@ -428,7 +428,7 @@ code.kbd {
     <h1>DMX <em>Remapper</em></h1>
     <p class="subtitle" data-i="sub">Routing de canais DMX por Art-Net.</p>
     <div class="hero-btns">
-      <a href="https://github.com/JooNeves/dmx-remapper/raw/main/windows/DMXRemapper_v100.exe" data-goatcounter-click="download-v100" class="btn-primary" data-i="b1">Descarregar grátis</a>
+      <a href="https://github.com/JooNeves/dmx-remapper/raw/main/windows/DMXRemapper_v103.exe" data-goatcounter-click="download-v103" class="btn-primary" data-i="b1">Descarregar grátis</a>
       <a href="#how" class="btn-ghost" data-i="b2">Ver como funciona</a>
     </div>
     <figure class="hero-shot reveal in">
@@ -616,7 +616,7 @@ code.kbd {
       <div class="step reveal">
         <div class="num">2</div>
         <h3 data-i="s2t">Cria o Routing</h3>
-        <p data-i="s2p">Define os canais de ORIGEM (fixture A) e de DESTINO (fixture B). Usa o Auto-map 1:1 ou liga canal a canal. Inverte com INV e limita o alcance com os faders MIN/MAX. Ou importa as fixtures em GDTF: os canais ficam preenchidos e as funções iguais ligam-se sozinhas.</p>
+        <p data-i="s2p">Define os canais de ORIGEM (fixture A) e de DESTINO (fixture B). Usa o Auto-map 1:1 ou liga canal a canal. Inverte com INV e limita o alcance com os faders MIN/MAX. Ou importa as fixtures em GDTF: os canais ficam preenchidos e as funções iguais ligam-se sozinhas. Com o DMX Range, cada valor é traduzido para a mesma função na outra fixture.</p>
       </div>
       <div class="step reveal">
         <div class="num">3</div>
@@ -699,12 +699,23 @@ code.kbd {
           <li>O routing recebe o nome das duas fixtures, e as fixtures importadas ficam guardadas na aplicação.</li>
         </ul>
         <div class="doc-note"><b>Nota</b>Na versão gratuita, o limite de 10 canais por routing também se aplica às fixtures importadas.</div>
+        <h4>DMX Range: traduzir os valores</h4>
+        <p>Duas fixtures raramente usam os mesmos valores: numa o shutter abre a 255, na outra a 32. O <b>DMX Range</b> traduz pela função em vez de copiar o número.</p>
+        <ul>
+          <li>Com GDTF dos dois lados já vem preenchido: fechado com fechado, aberto com aberto, strobe à mesma velocidade.</li>
+          <li>Pan, Tilt e Zoom mantêm o mesmo ângulo, com o canal fine incluído. Se a outra fixture tiver menos curso, para no limite.</li>
+          <li>Clica com o botão direito num canal para veres os valores da origem e do destino lado a lado. Podes mudar tudo, com ou sem GDTF.</li>
+          <li><b>Usar DMX Range</b> liga-o ou desliga-o em todo o routing.</li>
+          <li>Os canais de controlo (reset, lâmpada) ficam ligados só para se ver: não enviam o valor da mesa, para que um comando inofensivo não faça reset à outra fixture.</li>
+        </ul>
+        <div class="doc-note"><b>Confirma</b>O resultado depende do que o fabricante pôs no ficheiro GDTF. As linhas com “?”, como os gobos e as cores parecidas, convém seres tu a confirmar.</div>
         <h4>Passo 3 — Fazer o Patch da fixture</h4>
         <p>Vai ao separador Patch. Carrega em <b>+ Adicionar</b> para criar uma instância de fixture.</p>
         <ul>
           <li><b>IN Universe + IN Address:</b> têm de corresponder ao universo/endereço onde a mesa envia a fixture A.</li>
           <li><b>OUT Universe + OUT Address:</b> o universo/endereço onde os dados remapeados são reemitidos. O visualizador deve escutar neste universo.</li>
           <li>Se adicionares várias fixtures iguais, define Quantidade &gt; 1 — a aplicação incrementa os endereços automaticamente.</li>
+          <li>Se trocares uma fixture por outra com um número de canais diferente, os endereços acompanham sozinhos. As linhas a vermelho partilham canais: carrega em <b>Corrigir endereços</b>.</li>
         </ul>
         <div class="doc-note"><b>Importante</b>IN e OUT têm de estar em universos diferentes — caso contrário o proxy não distingue os pacotes de entrada dos de saída. A aplicação obriga a esta regra.</div>
         <h4>Passo 4 — Iniciar o proxy</h4>

@@ -1,11 +1,11 @@
 {
   "format": "dmxremapper-update",
-  "version": "v100",
-  "date": "2026-12-29",
-  "notes": "Importar fixtures GDTF (GDTF Share ou ficheiro), ligar por função e nome automático do routing.",
-  "notesEn": "Import GDTF fixtures (GDTF Share or file), link by function and automatic routing names.",
-  "url": "https://raw.githubusercontent.com/JooNeves/dmx-remapper/main/windows/DMXRemapper_v100.exe",
-  "sha256": "20b2a47cfe084eb4d43f89cfa920fe7e437cf26c290f3e6547d6504f0ea2d990",
-  "size": 20352309,
-  "sig": "0171fb7875ff59ad1e20f5be7dd593b80c1b19a47010756e96d01761c2dce958013c30cd8be3a639270bc6b982771bc02ddd91224c9932856d9c59bb7f1f8f668abd460c26be9910e503265ad4f56645bbcf95b63231d8e745b20423411fb52efd2b4e0cb05d946a83a70c32e9742a7c6343bc2818a139f73a6e894a379bc92f8dde60fe3d698a6f4142b17d2445f86729b548ecb70605d51032a7f80ef2b69bfec13a57c1a3c77157f7e2e9459ceeac65a0ec1247ee18e4e4f8fd62616b78b7a09b3c06f64392e65016a9afd949e9615097ed293b9d58cda8f7fee4123affa35a61643d980aa36117c54553feeb9dadf00d199c6eb400294a970356a897315564db1885d6f0a8c901d59a1c2de42db4bb3ec194d89aeb7e2c711505b7014eb16e92bf51e5b3b1f1da2f5448afe3887bb4ea458b9b2f7bfe9ecd2582ab7a4103b163e8163b44e9ff3de9a30d3688aa3a68b70ee94817a20695da8396dbb36a787602cc44059720e9a944e2b96911e6e2f3c4c88a956a73b8061b49defb989d99"
+  "version": "v103",
+  "date": "2026-12-30",
+  "notes": "DMX Range: traduz os valores pela função. Canais de controlo só ligados para ver. O Patch acompanha o número de canais.",
+  "notesEn": "DMX Range: translates values by function. Control channels are linked for reference only. Patch follows the channel count.",
+  "url": "https://raw.githubusercontent.com/JooNeves/dmx-remapper/main/windows/DMXRemapper_v103.exe",
+  "sha256": "78f0ecd3d2935c2cf4e124542412d13f59ffd9de53c413ad2d6b81216a4b6ca9",
+  "size": 20456179,
+  "sig": "400ac13106fb79ad0f6e66701009bbbe619286b2a9ff0851cbd146cdc04efa7d8749793f158812d83193eff35c7f3bb84d7a2e909db357e95be3d3858d131c1dda8faa2cdae868c00d90d952a6d4c8c7bec54830f957c6b8af7552417c0347673dd17faea0f2033133054cba6b7088697dbc78f6a83fba267ca72fad60646b513fab54233a4247e3e0ce1ce0787b8cf736d417e0bc70c8cacb49e8e1fb4dd7e15cb6a35bcaee60e6dfa7164ecbbda831e448d80deac58e5ea63766170c4931ae502a84219c787f96bfce6817677bdb85c98b75f48c22fec7f46756f9e2802028debb52d33eec26bdebe264223ff1ea7b41bc1f5e394f2efbb02f3ab1d83e6a94ac99cd6140d0af326997932ce47f7820c73919e2cd22f453b9d272ea285c0d932f0f33b2c70536e880e0f117468fb1f6aea34f0b62c013e34d04d846ae611d0e1e8f1f27f392b478844b05339386be043c81c9bd9dfb409b0c6f7a6b499df45e66dd561dc80c3e759d9aafba01939f0724dcd85c4c92acffe73630bab496d916"
 }
