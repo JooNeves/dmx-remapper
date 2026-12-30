@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>DMX Remapper — Routing de canais DMX por Art-Net</title>
-<meta name="description" content="Remapeamento de canais Art-Net/DMX em tempo real entre consolas de iluminação e visualizadores 3D. Traduz perfis de fixtures sem repatching. App Windows.">
+<meta name="description" content="Remapeamento de canais Art-Net/DMX em tempo real entre consolas de iluminação e visualizadores 3D. Traduz perfis de fixtures sem repatching e importa fixtures GDTF. App Windows.">
 <meta property="og:title" content="DMX Remapper">
 <meta property="og:description" content="Remapeamento de canais Art-Net/DMX em tempo real. Traduz perfis de fixtures sem repatching.">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
@@ -369,6 +369,7 @@ footer { border-top: 1px solid var(--border); padding: 40px 0; }
 }
 .doc-group h4 { font-size: 14px; font-weight: 600; color: var(--text); margin: 20px 0 8px; }
 .doc-group p { color: var(--text-mute); font-size: 15px; margin-bottom: 12px; }
+.doc-group a { color: var(--lime); text-decoration: underline; text-underline-offset: 3px; }
 .doc-group ul { list-style: none; margin: 0 0 12px; }
 .doc-group ul li { position: relative; padding-left: 20px; color: var(--text-mute); font-size: 14.5px; margin-bottom: 8px; }
 .doc-group ul li::before { content: '·'; position: absolute; left: 6px; color: var(--lime); font-weight: 700; }
@@ -615,7 +616,7 @@ code.kbd {
       <div class="step reveal">
         <div class="num">2</div>
         <h3 data-i="s2t">Cria o Routing</h3>
-        <p data-i="s2p">Define os canais de ORIGEM (fixture A) e de DESTINO (fixture B). Usa o Auto-map 1:1 ou liga canal a canal. Inverte com INV e limita o alcance com os faders MIN/MAX.</p>
+        <p data-i="s2p">Define os canais de ORIGEM (fixture A) e de DESTINO (fixture B). Usa o Auto-map 1:1 ou liga canal a canal. Inverte com INV e limita o alcance com os faders MIN/MAX. Ou importa as fixtures em GDTF: os canais ficam preenchidos e as funções iguais ligam-se sozinhas.</p>
       </div>
       <div class="step reveal">
         <div class="num">3</div>
@@ -684,9 +685,20 @@ code.kbd {
           <li>Define os canais de <b>ORIGEM</b> = número de canais da fixture A (o perfil que a tua mesa envia).</li>
           <li>Define os canais de <b>DESTINO</b> = número de canais da fixture B (o perfil que o teu visualizador espera).</li>
           <li>Carrega em <b>Auto-map 1:1</b> para um mapeamento direto, ou clica num canal de origem e depois num de destino para criar ligações manualmente.</li>
+          <li>Um canal de origem pode alimentar <b>vários destinos</b>: volta a selecionar a origem e clica no destino seguinte. Útil para controlar vários segmentos ou píxeis com poucos canais da mesa.</li>
           <li>Usa o botão <b>INV</b> para inverter um canal (255 − valor) e os faders <b>MIN/MAX</b> para limitar o alcance. O fader <b>DEFAULT</b> define o valor dos canais de destino não mapeados.</li>
         </ul>
         <div class="doc-note"><b>Dica</b>Escolhe como fixture B o perfil disponível na biblioteca do visualizador mais próximo da fixture A. Mapear os canais-chave (Dimmer, Pan, Tilt, RGB…) dá-te uma pré-visualização utilizável.</div>
+        <h4>Importar fixtures GDTF</h4>
+        <p>Em vez de contar canais à mão, carrega em <b>Importar GDTF</b> no lado da ORIGEM ou do DESTINO:</p>
+        <ul>
+          <li>Procura a fixture na <a href="https://gdtf-share.com" target="_blank" rel="noopener">GDTF Share</a>, com a tua própria conta, ou abre um ficheiro <code class="kbd">.gdtf</code> do computador.</li>
+          <li>Escolhe o modo. O número de canais, os nomes e os valores por defeito ficam preenchidos.</li>
+          <li>Com os dois lados importados, a aplicação liga o primeiro canal de cada função: Dimmer com Dimmer, Pan com Pan, Red com Red. As funções repetidas ficam abertas para ligares à mão.</li>
+          <li><b>Ligar por função</b> repete essa ligação sem mexer nas que já fizeste.</li>
+          <li>O routing recebe o nome das duas fixtures, e as fixtures importadas ficam guardadas na aplicação.</li>
+        </ul>
+        <div class="doc-note"><b>Nota</b>Na versão gratuita, o limite de 10 canais por routing também se aplica às fixtures importadas.</div>
         <h4>Passo 3 — Fazer o Patch da fixture</h4>
         <p>Vai ao separador Patch. Carrega em <b>+ Adicionar</b> para criar uma instância de fixture.</p>
         <ul>
@@ -714,6 +726,15 @@ code.kbd {
           <li><b>Quantos PCs?</b> Cada chave permite 2 ativações. Podes desativar num PC para libertar a ativação.</li>
           <li><b>Preciso de internet?</b> Só para ativar. Depois a licença funciona offline até 7 dias entre verificações automáticas.</li>
           <li><b>É subscrição?</b> Não. Pagamento único, licença vitalícia.</li>
+        </ul>
+      </div>
+
+      <div class="doc-group reveal" data-i="g6">
+        <h3>Atualizações</h3>
+        <ul>
+          <li><b>Automáticas:</b> ao abrir, a aplicação procura a versão mais recente no GitHub, instala-a e volta a abrir com a tua sessão.</li>
+          <li><b>Seguras em espetáculo:</b> nunca se atualiza com o proxy a correr. Sem internet, abre normalmente.</li>
+          <li><b>Opcionais:</b> podes desligá-las no menu <b>Acerca</b>, ou procurar uma versão à mão.</li>
         </ul>
       </div>
 
